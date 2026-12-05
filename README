@@ -1,0 +1,19 @@
+Aiden Jasul - Tyler Kweskin
+adj79 - tjk212
+
+There's a lot of functionalities that were required in this project. We wrote tests for each message type and each error code.
+
+We ran the commands "OP|W|1|new|" >> "WR|1|5|hello|" >> "CL|1|"
+This should open and create a file called new in write mode, then write the word hello, and finally close the file.
+
+We ran the commands "OP|R|1|new|" >> "RE|1|3|" >> "RE|1|99|" >> "RE|1|5|"
+This opens the file we created before and reads its contents. The first read should read out hel, the second read should read lo, and the last read should read no more characters.
+
+We then ran "LI|" to ensure that new shows as being open in read mode
+
+To test the error codes...
+ER|01| - We ran a command with an improper message(in this case the mode letter is incorrect): OP|X|1|new|
+ER|10| - We ran a command accessing a file that cannot be found since it doesn't exist: OP|R|1|nonexistent|
+ER|12| - We ran a command accessing an fd that hasn't been opened yet: RE|42|1|
+ER|13| - We ran a command opening a file in writing mode that's already opened for reading: OP|R|6|foo| >> OP|W|8|foo|
+ER|12| - We ran a command opening a file in reading mode that's already opened for writing: OP|W|5|new| >> OP|R|7|new|
