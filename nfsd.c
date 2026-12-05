@@ -165,7 +165,7 @@ static void do_list(struct client *c)
         struct file_entry *e = entry_find(de->d_name);
         char status = '-';
         if (e) status = e->writer ? 'w' : (e->readers > 0 ? 'r' : '-');
-        size_t need = strlen(de->d_name) + 3;
+        size_t need = strlen(de->d_name) + 4; //include the null terminator
         if (len + need > cap) {
             while (len + need > cap) cap *= 2;
             char *n = realloc(out, cap);
@@ -402,6 +402,7 @@ static void *client_thread(void *arg)
         }
         ssize_t n = recv(c->sock, c->buf + c->len, c->cap - c->len, 0);
         if (n < 0 && errno == EINTR) continue;
+        if (n == 0 && c->len > 0) reply_err(c, 1); //EOF with an incomplete message
         if (n <= 0) break;
         c->len += (size_t)n;
     }

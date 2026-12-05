@@ -13,7 +13,14 @@ We then ran "LI|" to ensure that new shows as being open in read mode
 
 To test the error codes...
 ER|01| - We ran a command with an improper message(in this case the mode letter is incorrect): OP|X|1|new|
-ER|10| - We ran a command accessing a file that cannot be found since it doesn't exist: OP|R|1|nonexistent|
+ER|11| - We ran a command accessing a file that cannot be found since it doesn't exist: OP|R|1|nonexistent|
 ER|12| - We ran a command accessing an fd that hasn't been opened yet: RE|42|1|
 ER|13| - We ran a command opening a file in writing mode that's already opened for reading: OP|R|6|foo| >> OP|W|8|foo|
-ER|12| - We ran a command opening a file in reading mode that's already opened for writing: OP|W|5|new| >> OP|R|7|new|
+ER|14| - We ran a command opening a file in reading mode that's already opened for writing: OP|W|5|new| >> OP|R|7|new|
+
+Our server supports multiple concurrent clients and multiple open files per client.
+
+To run our tests:
+make
+python3 basicTests.py
+python3 test_nfsd.py
